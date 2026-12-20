@@ -24,7 +24,6 @@ for doc in data["docs"][:10]:
     books.append((title, author, year))
 
 # step 4: create the database and table, then insert the books
-# (title + author is UNIQUE and OR IGNORE skips books already saved)
 conn = sqlite3.connect("books.db")
 cur = conn.cursor()
 

@@ -24,7 +24,6 @@ cur.execute("""
     )
 """)
 
-# email is UNIQUE, so OR IGNORE skips users already added
 cur.executemany("INSERT OR IGNORE INTO users (name, email) VALUES (?, ?)", users)
 conn.commit()
 
