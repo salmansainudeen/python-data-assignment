@@ -30,7 +30,7 @@ Running it prints the status code, the first raw result, and then the 10 rows re
 
 ### Q2: Student scores, the average and a bar chart
 
-I couldn't find a public API with student scores, so I made a small `students.json` file and served it locally with `python -m http.server`. That way the script still gets its data over HTTP, like a real API. It splits the names and scores into two lists, works out the average with `sum() / len()`, and draws a bar chart with a red dashed line at the average.
+There's no public API with student scores that I could find, so I made a small `students.json` file and served it locally with `python -m http.server`. That way the script still gets its data over HTTP, like a real API. It splits the names and scores into two lists, works out the average with `sum() / len()`, and draws a bar chart with a red dashed line at the average.
 
 ```text
 Average score: 76.17
@@ -62,12 +62,7 @@ Most of my work so far has been in security rather than databases, so my best da
 
 ### Self-rating
 
-| Area | Rating |
-| --- | --- |
-| LLM | B |
-| AI | B |
-| Machine Learning | C |
-| Deep Learning | C |
+LLM: B, AI: B, Machine Learning: C, Deep Learning: C
 
 I've written code that calls LLM APIs, but I haven't built anything production-ready on my own, so B fits for LLM and AI. For ML and deep learning I understand the ideas but haven't trained models myself, so those are C.
 
@@ -85,8 +80,8 @@ My example: a SOC wants analysts to search years of old incident tickets in plai
 
 **My home detection lab with Wazuh and Sysmon: [github.com/salmansainudeen/detection-lab](https://github.com/salmansainudeen/detection-lab)**
 
-Why it was hard:
+The first problem was that the dashboard showed nothing at all. It took a lot of digging to find out the Windows clock was 5.5 hours off, so every event looked like it came from the future.
 
-1. At first the dashboard showed nothing at all. After a lot of digging I found the Windows clock was 5.5 hours off, so every event looked like it came from the future.
-2. A level 15 alert (rule 92213) kept firing on PowerShell's own execution-policy test file. I wrote a tuning rule (100110) that silences only that exact file, so anything else dropped into Temp still alerts.
-3. Triaging a level 12 alert for `sdbinst.exe` showed that command lines weren't being logged, so I had to prove it was benign by going through the registry by hand, and I added command-line logging as a follow-up.
+Once events were coming in, a level 15 alert (rule 92213) kept firing on PowerShell's own execution-policy test file. I wrote a tuning rule (100110) that only silences that exact file, so anything else dropped into Temp still alerts.
+
+The one I learned the most from was a level 12 alert for `sdbinst.exe`. Command lines weren't being logged, so I couldn't just look at what ran. I had to go through the registry by hand to prove it was benign, and after that I turned on command-line logging.
