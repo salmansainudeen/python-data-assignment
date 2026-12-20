@@ -6,7 +6,7 @@ import sqlite3
 # step 1: call the API
 url = "https://openlibrary.org/search.json?q=python"
 response = requests.get(url, timeout=10)
-response.raise_for_status()  # stop with a clear error if the request failed
+response.raise_for_status()
 print("Status code:", response.status_code)
 
 data = response.json()
